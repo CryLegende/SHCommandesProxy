@@ -1,0 +1,53 @@
+# SHCommandesProxy — les commandes du proxy
+#
+# Velocity propose en Tab et laisse taper les commandes de tous ses plugins, même à un joueur qui n'a pas le droit de les
+# utiliser. Ce plugin règle deux choses, seulement pour les commandes du proxy (celles des serveurs de jeu sont réglées
+# sur ces serveurs) :
+#   - les commandes que la touche Tab propose à chaque joueur, selon ses permissions (section « tab ») ;
+#   - les commandes refusées à tout joueur, qui lit alors « commande inconnue » (section « commandes-refusees »).
+# La console n'est jamais concernée.
+#
+# Commande (la console passe toujours) :
+#   /shcommandesproxy status    Le nombre de commandes refusées et les groupes de Tab.
+#   /shcommandesproxy reload    Relit config.yml et messages.yml. En cas d'erreur, l'ancienne configuration reste en place
+#                               et le message dit quel fichier est fautif.
+#
+# Permissions (LuckPerms du proxy) :
+#   shcommandesproxy.admin            Toute l'administration (status et reload).
+#   shcommandesproxy.admin.status     /shcommandesproxy status
+#   shcommandesproxy.admin.reload     /shcommandesproxy reload
+#   shcommandesproxy.bypass.commandes Peut taper les commandes de « commandes-refusees ».
+#   shcommandesproxy.bypass.tab       Voit toutes les commandes du proxy en Tab.
+#   shcommandesproxy.tab.<groupe>     Le groupe de Tab du même nom (voir « tab »).
+
+# false : aucune règle n'est appliquée.
+actif: true
+
+# Commandes du proxy refusées aux joueurs, sans « / ». Une règle de plusieurs mots (velocity server) refuse la commande
+# qui commence par ces mots. Une commande préfixée est une autre commande : velocity:server s'écrit à part.
+commandes-refusees:
+  - example
+  - example:example
+
+# Groupes de Tab. Chaque joueur voit les commandes du proxy du groupe de plus haute priorité dont il a la permission, avec
+# celles du groupe dont il hérite, sinon celles du groupe « defaut ». Une commande du proxy absente de la liste de son
+# groupe n'est pas proposée en Tab (elle marche quand même si le joueur la tape et en a le droit).
+#   priorite    nombre ; le plus grand l'emporte (défaut : 0).
+#   permission  permission du groupe (défaut : shcommandesproxy.tab.<nom du groupe>).
+#   herite      nom d'un autre groupe dont les commandes s'ajoutent.
+#   commandes   commandes proposées, sans « / ».
+tab:
+  defaut:
+    commandes:
+      - login
+      - register
+  aide:
+    priorite: 1
+    herite: defaut
+    commandes:
+      - kick
+  moderation:
+    priorite: 2
+    herite: aide
+    commandes:
+      - ban

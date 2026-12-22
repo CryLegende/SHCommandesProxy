@@ -1,0 +1,31 @@
+# ----------------------------------------------------------------#
+#                 Messages de SHCommandesProxy                    #
+# ----------------------------------------------------------------#
+#
+# Codes couleur &. Format SkyHand : préfixe de la couleur du type (vert : réussi, jaune : information, orange :
+# attention, rouge : erreur), texte en &7, mots importants en couleur. {nom} est remplacé par la valeur indiquée dans le
+# commentaire de chaque message. Ce fichier est relu par /shcommandesproxy reload ; une clé absente reprend le texte
+# livré avec le plugin.
+
+# Lu par un joueur qui tape une commande de « commandes-refusees » : le même texte que pour une commande qui n'existe pas
+commande-refusee: '&7&l« &f&lSH &8&l» &fCommande inconnue, essayez autre chose.'
+
+no-permission: '&7&l« &c&lSH &8&l» &7Vous n''avez pas la permission.'
+
+# /shcommandesproxy sans argument ou avec une sous-commande inconnue. {sous-commandes} : celles que l'expéditeur peut utiliser
+usage: '&7&l« &c&lSH &8&l» &7Usage : &c/shcommandesproxy <{sous-commandes}>'
+
+# /shcommandesproxy reload. {refusees} : commandes refusées, {groupes} : groupes de Tab
+reload-fait: '&7&l« &a&lSH &8&l» &7Configuration rechargée : &a{refusees} &7commande(s) refusée(s), &a{groupes} &7groupe(s) de Tab.'
+# {fichier} : le fichier illisible, {erreur} : la cause. L'ancienne configuration reste en place.
+reload-erreur: '&7&l« &c&lSH &8&l» &7Rechargement annulé, &c{fichier} &7est illisible : &c{erreur}'
+
+# /shcommandesproxy status
+status-illisible: '&7&l« &c&lSH &8&l» &7La configuration est illisible : corrigez-la puis &c/shcommandesproxy reload&7.'
+status-coupe: '&7&l« &6&lSH &8&l» &7Le plugin est coupé (&6actif: false&7) : aucune règle n''est appliquée.'
+status-refusees: '&7&l« &e&lSH &8&l» &7Commandes du proxy refusées aux joueurs : &e{refusees}'
+# Règles de « commandes-refusees » dont la commande n'existe sur aucun plugin du proxy : le staff peut les retirer.
+# {nombre} : combien, {regles} : lesquelles
+status-inutiles: '&7&l« &6&lSH &8&l» &7Sans effet (aucune commande du proxy de ce nom) : &6{nombre} &7règle(s) : &8{regles}'
+# Une ligne par groupe de Tab. {nom}, {priorite}, {permission}, {commandes} : nombre de commandes, {herite}
+status-groupe: '&8  &7· &f{nom} &8priorité {priorite}, permission {permission}, {commandes} commande(s), hérite de {herite}'
