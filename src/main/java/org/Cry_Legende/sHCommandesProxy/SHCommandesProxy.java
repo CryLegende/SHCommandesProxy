@@ -66,7 +66,8 @@ public class SHCommandesProxy {
     }
 
     private Regles lire() throws IOException {
-        Object charge = new Yaml().load(Lecture.lire(dossier, "config.yml", logger, "commandes-refusees", "tab"));
+        Object charge = new Yaml().load(FusionYaml.lecteur(
+            Lecture.lire(dossier, "config.yml", logger, "commandes-refusees", "tab")));
         return Regles.depuis(charge instanceof Map<?, ?> m ? m : Map.of());
     }
 

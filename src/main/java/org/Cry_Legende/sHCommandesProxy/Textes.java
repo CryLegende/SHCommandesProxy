@@ -28,8 +28,8 @@ final class Textes {
     /** Lit messages.yml (créé et complété depuis le jar). Un fichier illisible lève une exception. */
     static Textes charger(Path dossier, Logger logger) throws IOException {
         String texte = Lecture.lire(dossier, "messages.yml", logger);
-        Map<String, String> fusion = new HashMap<>(aplatir(new Yaml().load(Lecture.jar("messages.yml"))));
-        fusion.putAll(aplatir(new Yaml().load(texte)));
+        Map<String, String> fusion = new HashMap<>(aplatir(new Yaml().load(FusionYaml.lecteur(Lecture.jar("messages.yml")))));
+        fusion.putAll(aplatir(new Yaml().load(FusionYaml.lecteur(texte))));
         return new Textes(Map.copyOf(fusion));
     }
 
@@ -40,7 +40,7 @@ final class Textes {
         } catch (IOException | RuntimeException e) {
             logger.error("messages.yml illisible, textes par defaut utilises", e);
             try {
-                return new Textes(Map.copyOf(aplatir(new Yaml().load(Lecture.jar("messages.yml")))));
+                return new Textes(Map.copyOf(aplatir(new Yaml().load(FusionYaml.lecteur(Lecture.jar("messages.yml"))))));
             } catch (IOException ioe) {
                 return new Textes(Map.of());
             }

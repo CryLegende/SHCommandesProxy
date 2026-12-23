@@ -37,7 +37,7 @@ final class Lecture {
             texte = texte.substring(1);
         }
         // Erreur de syntaxe : levée ici, avant toute écriture
-        new Yaml().load(texte);
+        new Yaml().load(FusionYaml.lecteur(texte));
         FusionYaml.Resultat fusion = FusionYaml.completer(texte, jar, List.of(contenus));
         if (fusion.erreur != null) {
             logger.warn("{} : options nouvelles non ajoutees ({}).", nom, fusion.erreur);
